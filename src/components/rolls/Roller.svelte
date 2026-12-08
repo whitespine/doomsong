@@ -1,8 +1,15 @@
 <script>
     import { targetedTokens } from "../../utils/target.svelte";
-    import { currentAttackDifficulty, FALLBACK_RESULT_TABLE, formulaFor, resultTables, rollCheck } from "../../utils/roll.svelte";
+    import {
+        currentAttackDifficulty,
+        FALLBACK_RESULT_TABLE,
+        formulaFor,
+        resultTables,
+        rollCheck,
+    } from "../../utils/roll.svelte";
     import { initiateAttack } from "../../apps/dodge_prompt.svelte";
     import Incrementer from "../fields/Incrementer.svelte";
+    import { loc } from "../../utils/loc";
 
     /** @import {RollerApp} from "../../apps/roll_app.svelte" */
 
@@ -13,29 +20,28 @@
 
     // Gives tooltips for a given value
     function valueTooltip(value) {
-        return {
-            "-1": "Hindering",
-            "0": "Incidental",
-            "1": "Helpful",
-            "2": "Perfect",
-            "3": "Perfect and Defining",
-        }[value];
+        return loc(`DS.roll.value.${value}`);
     }
 
     // Our default choices
     function defaultChoices() {
-        return foundry.utils.mergeObject({
-            traits: 0,
-            gear: 0,
-            conditions: 0,
-            allies: 0,
-            extras: 0,
-        }, app.options.roll?.preset_choices ?? {});
+        return foundry.utils.mergeObject(
+            {
+                traits: 0,
+                gear: 0,
+                conditions: 0,
+                allies: 0,
+                extras: 0,
+            },
+            app.options.roll?.preset_choices ?? {},
+        );
     }
 
     // Our currently selected options
     let roll_type = $state(app.options.roll?.roll_type ?? "standard"); // Intended to be mutated
-    let result_table = $derived(resultTables()[roll_type] ?? FALLBACK_RESULT_TABLE);
+    let result_table = $derived(
+        resultTables()[roll_type] ?? FALLBACK_RESULT_TABLE,
+    );
     let choices = $state(defaultChoices());
     let difficulty = $derived.by(() => {
         if (roll_type.includes("attack")) {
@@ -57,26 +63,28 @@
 
     // Roll handler
     async function roll(mode) {
-        let total_bonuses = choices.traits + choices.gear + choices.conditions + choices.allies + choices.extras;
+        let total_bonuses =
+            choices.traits +
+            choices.gear +
+            choices.conditions +
+            choices.allies +
+            choices.extras;
         app._callback_on_close = false;
-        if (
-            roll_type.includes("attack") &&
-            targetedTokens().length != 0
-        ) {
+        if (roll_type.includes("attack") && targetedTokens().length != 0) {
             let flow = initiateAttack({
-                targets: targetedTokens().map(t => t.document),
+                targets: targetedTokens().map((t) => t.document),
                 attack: {
                     user: game.user.id,
                     attacker: app.actor.uuid,
                     type: roll_type,
                     formula: formulaFor(mode, total_bonuses),
-                }
+                },
             });
-            if(app.callback) app.callback(flow);
+            if (app.callback) app.callback(flow);
         } else {
             let formula = formulaFor(mode, total_bonuses);
-            rollCheck({  roll_type, difficulty, formula }).then(result => {
-                if(app.callback) app.callback(result.message)
+            rollCheck({ roll_type, difficulty, formula }).then((result) => {
+                if (app.callback) app.callback(result.message);
             });
         }
         app.close();
@@ -87,16 +95,22 @@
     <div class="header">
         <select class="elevated" bind:value={roll_type}>
             {#each Object.entries(resultTables()) as [key, table]}
-                <option value={key}>{table.label}</option>
+                <option value={key}>{loc(table.label)}</option>
             {/each}
         </select>
-        <span class="elevated difficulty">Difficulty:</span>
-        <Incrementer type="number" name="difficulty" min="0" bind:value={difficulty} width="140px" />
+        <span class="elevated difficulty">{loc("DS.roll.difficulty")}:</span>
+        <Incrementer
+            type="number"
+            name="difficulty"
+            min="0"
+            bind:value={difficulty}
+            width="140px"
+        />
     </div>
     <div class="roll-options">
         {#each ["traits", "gear", "conditions", "allies"] as category}
             <div>
-                <span>{game.i18n.localize(`DS.roll.${category}`)}:</span>
+                <span>{loc(`DS.roll.${category}`)}:</span>
             </div>
             {#each [-1, 0, 1, 2, 3] as value}
                 {#if value <= 2 || category == "traits"}
@@ -114,7 +128,10 @@
                             <button
                                 aria-label="Increase extra bonus"
                                 onclick={() =>
-                                    setCategoryBonus("extras", choices.extras + 1)}
+                                    setCategoryBonus(
+                                        "extras",
+                                        choices.extras + 1,
+                                    )}
                             >
                                 <i class="fas fa-caret-up"></i>
                             </button>
@@ -122,10 +139,8 @@
                     {:else if category == "conditions"}
                         <div class="extra mid" data-tooltip="Other bonuses">
                             <span>
-                                {game.i18n.localize(`DS.roll.extras`)}: 
-                                {choices.extras > 0
-                                    ? "+"
-                                    : ""}{choices.extras}
+                                {loc(`DS.roll.extras`)}:
+                                {choices.extras > 0 ? "+" : ""}{choices.extras}
                             </span>
                         </div>
                     {:else if category == "allies"}
@@ -133,7 +148,10 @@
                             <button
                                 aria-label="Decrease extra bonus"
                                 onclick={() =>
-                                    setCategoryBonus("extras", choices.extras - 1)}
+                                    setCategoryBonus(
+                                        "extras",
+                                        choices.extras - 1,
+                                    )}
                             >
                                 <i class="fas fa-caret-down"></i>
                             </button>
@@ -144,13 +162,13 @@
         {/each}
     </div>
     <div class="roll-buttons">
-        <button onclick={() => roll("hasty")}
-            >{roll_type.includes("attack") ? "Light" : "Hasty"}</button
-        >
-        <button onclick={() => roll("standard")}>Standard</button>
-        <button onclick={() => roll("focused")}
-            >{roll_type.includes("attack") ? "Heavy" : "Focused"}</button
-        >
+        <button onclick={() => roll("hasty")}>
+            {roll_type.includes("attack") ? loc("DS.roll.type.light") : loc("DS.roll.type.hasty")}
+        </button>
+        <button onclick={() => roll("standard")}>{loc("DS.roll.type.standard")}</button>
+        <button onclick={() => roll("focused")}>
+            {roll_type.includes("attack") ? loc("DS.roll.type.heavy") : loc("DS.roll.type.focused")}
+        </button>
     </div>
 </div>
 

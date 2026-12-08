@@ -42,22 +42,22 @@
     );
 
     // A heavy attack uses "Keep Highest" (kh1) in its formula
-    let isHeavy = $derived(roll.formula.includes("kh1"));
+    let is_heavy = $derived(roll.formula.includes("kh1"));
     
     // NOTE: isLarger should be deduced by comparing target and attacker sizes.
     // Defaulting to false until size checks are implemented.
-    let isLarger = false; 
+    let is_larger = false; 
 
     let [base_result_key, base_result] = $derived(
-        result_table.resultFor(roll.total, roll_data.difficulty, null, isHeavy, isLarger),
+        result_table.resultFor(roll.total, roll_data.difficulty, null, is_heavy, is_larger),
     );
     let [final_result_key, _] = $derived(
         result_table.resultFor(
             roll.total,
             roll_data.difficulty,
             roll_data.coin_result,
-            isHeavy,
-            isLarger
+            is_heavy,
+            is_larger
         ),
     );
 

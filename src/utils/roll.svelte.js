@@ -1,6 +1,7 @@
 import roll_types from "./roll_types.json";
 import { suspense } from "./suspense.svelte";
 import { targetedTokens } from "./target.svelte";
+import { loc } from "./loc";
 
 /** An attempt to attack
  * @typedef {object} CheckParams
@@ -145,7 +146,16 @@ export class ResultTable {
      * @returns {[string, ResultEntry]} A properly formatted entry for the given key. Returns a default result if none defined
      */
     resultEntry(key) {
-        return [key, this.raw_table.results[key] ?? ResultTable.#defaultResult(key)];
+        let result = this.raw_table.results[key] ?? ResultTable.#defaultResult(key);
+        result.label = loc(result.label);
+        result.text = loc(result.text);
+        for(let p of result.penalties ?? []) {
+            p.label = loc(p.label);
+        }
+        for(let p of result.target_penalties ?? []) {
+            p.label = loc(p.label);
+        }
+        return [key, result];
     }
 
     /** 
@@ -265,15 +275,15 @@ export class ResultTable {
         } else if (rollResult == difficulty) {
             result = "equal"
         } else {
-            if(this.#max_over) {
+            if (this.#max_over) {
                 let over = rollResult - difficulty;
-                
+
                 if (this.raw_table.id.startsWith("attack") && !isHeavy && !isLarger) {
                     over = Math.min(over, 3);
                 }
 
                 // Find the closest defined <= delta (safely stopping at 1)
-                while(!this.#over_entries[over] && over > 1) over--;
+                while (!this.#over_entries[over] && over > 1) over--;
                 result = ResultTable.#overToKey(over);
             } else {
                 result = `over`;
@@ -397,8 +407,8 @@ export const FALLBACK_RESULT_TABLE = new ResultTable(roll_types[0]); // Convenie
  * @returns {number}
  */
 export function currentAttackDifficulty() {
-    if(targetedTokens.length > 0) {
-            return targetedTokens()[0].actor.system.attack_difficulty ?? 5;
+    if (targetedTokens.length > 0) {
+        return targetedTokens()[0].actor.system.attack_difficulty ?? 5;
     }
     return 0; // If you're attacking like, a wall or something? This shouldn't ever really happen.
 }

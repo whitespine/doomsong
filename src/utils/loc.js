@@ -1,0 +1,1 @@
+export const loc = (...args) => game.i18n.localize(...args);

@@ -12,6 +12,14 @@
     }
   },
   "DS": {
+    "controls": {
+        "remove": "Remove"
+    },
+    "traits": {
+        "normal": "Normal",
+        "defining": "Defining",
+        "epitome": "Epitome"
+    },
     "status": {
       "doomed": "Doomed!"
     },
@@ -20,7 +28,33 @@
       "gear": "Gear",
       "conditions": "Conditions",
       "allies": "Allies",
-      "extras": "Bonus"
+      "extras": "Bonus",
+      "difficulty": "Difficulty",
+      "type": {
+        "light": "Light",
+        "hasty": "Hasty",
+        "standard": "Standard",
+        "heavy": "Heavy",
+        "focused": "Focused"
+
+      },
+      "value": {
+        "-1": "Hindering",
+        "0": "Incidental",
+        "1": "Helpful",
+        "2": "Perfect",
+        "3": "Perfect and Defining"
+      }
+    },
+    "attack": {
+        "footing_spent": "Footing Spent",
+        "footing_explain": "Spend footing to dodge or block",
+        "bonus_dodge": "For instance, a shield gives +1 dodge if footing is spent to block",
+        "total_difficulty": "Total Difficulty"
+    },
+    "import": {
+        "explain": "Click on words to mark them as the the starts of different sections on",
+        "import": "IMPORT"
     },
     "combat": {
       "phase": {
