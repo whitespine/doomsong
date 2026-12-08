@@ -1,5 +1,6 @@
 <script>
     import { stop } from "../../utils/handlers";
+    import { loc } from "../../utils/loc";
     import Die from "../rolls/Die.svelte";
 
     let { actor = null, moves, ...restProps } = $props();
@@ -58,8 +59,8 @@
             <div class="moves">
                 {#each Object.values(moves[act]) as move}
                     <p>
-                        <span class="name">{move.name}:</span>
-                        <span class="text">{move.text}</span>
+                        <span class="name">{loc(move.name)}:</span>
+                        <span class="text">{loc(move.text)}</span>
                     </p>
                 {/each}
             </div>

@@ -1,15 +1,14 @@
 <script>
     import attack_img from "$assets/icons/attack.png";
     import Incrementer from "../../fields/Incrementer.svelte";
-    import { DOOMSONG } from "../../../consts";
     import {
         broadcastFlow,
         FLOW_STEPS,
     } from "../../../apps/dodge_prompt.svelte";
     import { rollCheck } from "../../../utils/roll.svelte";
-    import { suspense } from "../../../utils/suspense.svelte";
     import { stop } from "../../../utils/handlers";
     import Portrait from "../../fields/Portrait.svelte";
+    import { loc } from "../../../utils/loc";
 
     /** @import { AttackFlowApp } from "../../../apps/dodge_prompt.svelte" */
 
@@ -33,7 +32,7 @@
             roll_type: app.flow.attack.type,
             difficulty: total_difficulty,
             formula: app.flow.attack.formula,
-            author: app.flow.attack.user
+            author: app.flow.attack.user,
         });
 
         // Deduct the footing!
@@ -76,12 +75,12 @@
         </div>
         <div class="row">
             <div class="col">
-                <p>Spend footing to dodge or block</p>
+                <p>{loc("DS.attack.footing_explain")}</p>
             </div>
         </div>
 
         <div class="inputs">
-            <label for="footing_spent">Footing Spent:</label>
+            <label for="footing_spent">{loc("DS.attack.footing_spent")}:</label>
             <Incrementer
                 name="footing_spent"
                 min="0"
@@ -95,9 +94,10 @@
         <div class="inputs">
             <label
                 for="bonus_dodge"
-                data-tooltip="For instance, a shield gives +1 dodge if footing is spent to block"
-                >Bonus Dodge:</label
+                data-tooltip={loc("DS.attack.bonus_dodge")}
             >
+                Bonus Dodge:
+            </label>
             <Incrementer
                 name="bonus_dodge"
                 bind:value={app.flow.bonus_dodge}
@@ -106,7 +106,7 @@
             />
         </div>
 
-        <p>Total difficulty: {total_difficulty}</p>
+        <p>{loc("DS.attack.total_difficulty")}: {total_difficulty}</p>
 
         <button
             class={{
@@ -114,8 +114,10 @@
                 elevated: true,
                 disabled:
                     defender.permission < CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER,
-            }}>Commit</button
+            }}
         >
+            Commit
+        </button>
     </div>
 </form>
 

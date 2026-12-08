@@ -1,11 +1,12 @@
 import { DOOMSONG } from "../consts";
+import { loc } from "../utils/loc";
 
 
 export class DoomsongCombat extends Combat {
     // Return the first act with any combatants, or null if all unset
     get #actsWithCombatants() {
         let cba = this.combatantsByAct;
-        return [1,2,3,4,5,6].filter(act => cba[act].length != 0);
+        return [1, 2, 3, 4, 5, 6].filter(act => cba[act].length != 0);
     }
 
     // Advance this combat to the previous phase, or act within a phase
@@ -13,12 +14,12 @@ export class DoomsongCombat extends Combat {
         if (this.system.phase == "acts") {
             // Advance within acts, if there are remaining 
             let new_act;
-            if(skipEmptyActs) {
+            if (skipEmptyActs) {
                 new_act = this.#actsWithCombatants.filter(act => act > this.system.act)[0] ?? 7;
             } else {
                 new_act = this.system.act + 1;
             }
-            
+
             // If new_act is now 7+, change phase to retreat instead. Leave act unchanged
             if (new_act > 6) {
                 return this.update({
@@ -69,7 +70,7 @@ export class DoomsongCombat extends Combat {
         if (this.system.phase == "acts") {
             // Regress within acts, if there are remaining 
             let new_act;
-            if(skipEmptyActs) {
+            if (skipEmptyActs) {
                 new_act = this.#actsWithCombatants.filter(act => act < this.system.act)[0] ?? 0;
             } else {
                 new_act = this.system.act - 1;
@@ -96,7 +97,7 @@ export class DoomsongCombat extends Combat {
                 "begin": "end",
             }[this.system.phase] || "begin";
 
-            let update = {"system.phase": prev};
+            let update = { "system.phase": prev };
             // Reset act to 6 if we're entering acts (or the first empty)
             if (prev == "acts") {
                 // Before skipping any acts, we first randomize unset npc actions
@@ -148,11 +149,11 @@ export class DoomsongCombat extends Combat {
 
         // Clear movement histories 
         // this._clearMovementHistoryOnStartTurn(combatant, context)
-        if(changed.system?.act) {
+        if (changed.system?.act) {
             let act = this.system.act;
             this.combatantsByAct[act].forEach(c => c.combatant.token.clearMovementHistory());
         }
-         // combatant.token.clearMovementHistory();
+        // combatant.token.clearMovementHistory();
 
         let stateChanged = true;
         if (this.active) {
@@ -242,10 +243,10 @@ export class DoomsongCombatant extends Combatant {
         let dice = [];
         // Create an array of [action_count, act]. Need to know action_count to filter empty acts
         let act_move_counts;
-        if(this.actor) {
+        if (this.actor) {
             act_move_counts = Object.fromEntries([1, 2, 3, 4, 5, 6].map((act) => [act, Object.keys(this.actor.system.moves[act]).length]));
         } else {
-            act_move_counts = Object.fromEntries([1,2,3,4,5,6].map(x => [x, 0]));
+            act_move_counts = Object.fromEntries([1, 2, 3, 4, 5, 6].map(x => [x, 0]));
         }
         while (dice.length < count) {
             let remaining_valid_acts = Object.entries(act_move_counts).filter(([_act, count]) => count > 0).map(([act, _count]) => act);
@@ -284,8 +285,8 @@ export class DoomsongCombatant extends Combatant {
 
     // Easy check if we have any moves defined
     get hasMovesDefined() {
-        if(!this.actor) return false;
-        return [1,2,3,4,5,6].some(act => this.actor.system.moves[act].length != 0);
+        if (!this.actor) return false;
+        return [1, 2, 3, 4, 5, 6].some(act => this.actor.system.moves[act].length != 0);
     }
 
     get thumbnail() {
@@ -352,7 +353,7 @@ export class DoomsongCombatant extends Combatant {
     actTooltip(act) {
         if (this.actor && (this.observer || this.friendly)) {
             let moves = Object.values(this.actor.system.moves[act]);
-            let items = moves.map(move => `<li>${move.name}: ${move.text}</li>`);
+            let items = moves.map(move => `<li>${loc(move.name)}: ${loc(move.text)}</li>`);
             return `<ul>${items.join("")}</ul>`;
         } else {
             // TODO: Allow revelation of enemy capabilities

@@ -3,6 +3,7 @@
     import ActsPhase from "./ActsPhase.svelte";
     import Die from "../../rolls/Die.svelte";
     import BeginPhase from "./BeginPhase.svelte";
+    import { loc } from "../../../utils/loc";
 
     // A clunky bit of state, stands for current combat. Needed to get past svelte "optimization" until theres a proper invalidate rune
     let { context, highlighted } = $props();
@@ -12,9 +13,10 @@
 <div class="combat-tracker">
     {#if combat == null}
         <span>No current combat. Toggle combat on tokens to create one.</span>
+        <span>{loc(`DS.combat.none`)}</span>
     {:else}
         <h1>
-            <span>{game.i18n.localize(`DS.combat.phase.${combat.system.phase}`)}</span>
+            <span>{loc(`DS.combat.phase.${combat.system.phase}`)}</span>
             {#if combat.system.phase == "acts"}
                 <Die value={combat.system.act} />
             {/if}

@@ -1,5 +1,6 @@
 <script>
     import { stop } from "../../../utils/handlers";
+    import { loc } from "../../../utils/loc";
     import Experience from "../../fields/Experience.svelte";
     import Portrait from "../../fields/Portrait.svelte";
     import TraitTag from "../../fields/TraitTag.svelte";
@@ -13,9 +14,9 @@
 </script>
 
 <div class="container">
-    {#snippet field(key, label, path, grid_classes = "col")}
+    {#snippet field(key, path, grid_classes = "col")}
         <div class={`${grid_classes}`}>
-            <label for={key}>{label}:</label>
+            <label for={key}>{loc(`DS.player.${key}`)}:</label>
             <UpdateInput name={key} doc={actor} {path} type="text" />
         </div>
     {/snippet}
@@ -31,19 +32,19 @@
         </div>
     </div>
     <div class="row">
-        {@render field("birth_name", "Birth Name", "system.birth_name")}
-        {@render field("nickname", "Nickname", "system.nickname")}
+        {@render field("birth_name", "system.birth_name")}
+        {@render field("nickname", "system.nickname")}
     </div>
     <div class="row">
-        {@render field("name", "Actor Name", "name")}
-        {@render field("player_name", "Player Name", "system.player_name")}
+        {@render field("name", "name")}
+        {@render field("player_name", "system.player_name")}
     </div>
     <div class="row">
-        {@render field("heresy", "Heresy", "system.heresy")}
-        {@render field("vow", "Vow", "system.vow")}
+        {@render field("heresy", "system.heresy")}
+        {@render field("vow", "system.vow")}
     </div>
     <div class="row">
-        {@render field("goal", "Goal", "system.goal")}
+        {@render field("goal", "system.goal")}
         <div class="xp col">
             <span>XP:</span>
             <Experience {actor} />
@@ -55,7 +56,7 @@
                 <TraitTag doc={actor} path={`system.traits.${trait_id}`} {edit} />
             {/each}
             <button class="add" onclick={() => actor.promptAddTrait()}>
-                Add Trait
+                {loc("DS.traits.add")}
             </button>
         </div>
     </div>

@@ -1,5 +1,6 @@
 <script>
     import { stop } from "../../utils/handlers";
+    import { loc } from "../../utils/loc";
     let { weapon, edit = false, strike = false, chat = true, view = true} = $props();
     import { resultTables } from "../../utils/roll.svelte";
     import DeleteButton from "../fields/DeleteButton.svelte";
@@ -11,7 +12,7 @@
     let table = $derived(
         resultTables()[weapon.system.attack_type] ?? resultTables()["attack_i"],
     );
-    let table_name = $derived(table.label);
+    let table_name = $derived(loc(table.label));
 </script>
 
 <div class="weapon">

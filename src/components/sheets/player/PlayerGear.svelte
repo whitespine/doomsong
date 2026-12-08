@@ -1,6 +1,7 @@
 <script>
     import { DoomsongItem } from "../../../documents/item.svelte";
     import { stop } from "../../../utils/handlers";
+    import { loc } from "../../../utils/loc";
     import ViewAnything from "../../items/ViewAnything.svelte";
     import ViewArmor from "../../items/ViewArmor.svelte";
 
@@ -59,7 +60,7 @@
         {/snippet}
         <div class="col-6 ready">
             <h1>
-                Ready Gear
+                {loc("DS.player.ready_gear")}
                 {actor.system.ready_load}
                 /
                 {actor.system.ready_capacity}
@@ -67,7 +68,7 @@
                 {#if ready_overencumbered}
                     <i
                         class="fas fa-warning"
-                        data-tooltip="Overencumbered! Drag some items to your stowed gear, or leave them behind"
+                        data-tooltip={loc("DS.player.overencumbered")}
                     ></i>
                 {/if}
             </h1>
@@ -81,13 +82,13 @@
         </div>
         <div class="col-6 stowed">
             <h1>
-                Stowed Gear
+                {loc("DS.player.stowed_gear")}
                 {actor.system.stowed_load} /
                 {actor.system.stowed_capacity}
                 {#if stowed_overencumbered}
                     <i
                         class="fas fa-warning"
-                        data-tooltip="Overencumbered! Drag some items to your ready gear, or leave them behind"
+                        data-tooltip={loc("DS.player.overencumbered")}
                     ></i>
                 {/if}
             </h1>
@@ -104,24 +105,24 @@
     <div class="row">
         <button
             class="col-4"
-            aria-label="Add Gear"
+            aria-label={loc("DS.player.add_gear")}
             onclick={(e) => createGear(e, "gear")}
         >
-            Add Gear
+            {loc("DS.player.add_gear")}
         </button>
         <button
             class="col-4"
-            aria-label="Add Weapon"
+            aria-label={loc("DS.player.add_weapon")}
             onclick={(e) => createGear(e, "weapon")}
         >
-            Add Weapon
+            {loc("DS.player.add_weapon")}
         </button>
         <button
             class="col-4"
-            aria-label="Add Armor"
+            aria-label={loc("DS.player.add_armor")}
             onclick={(e) => createGear(e, "armor")}
         >
-            Add Armor
+            {loc("DS.player.add_armor")}
         </button>
     </div>
 </div>

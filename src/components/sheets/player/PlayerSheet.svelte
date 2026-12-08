@@ -1,5 +1,6 @@
 <script>
     import { stop } from "../../../utils/handlers";
+    import { loc } from "../../../utils/loc";
     import PlayerAbilities from "./PlayerAbilities.svelte";
     import PlayerBio from "./PlayerBio.svelte";
     import PlayerCombat from "./PlayerCombat.svelte";
@@ -7,14 +8,7 @@
     import PlayerGear from "./PlayerGear.svelte";
     import PlayerNotes from "./PlayerNotes.svelte";
     let { app, context } = $props();
-    const TABS = {
-        bio: "Biography",
-        abilities: "Abilities",
-        gear: "Gear",
-        combat: "Combat",
-        notes: "Notes",
-        conditions: "Conditions",
-    };
+    const TABS = ["bio", "abilities", "gear", "combat", "notes", "conditions"];
     let tab = $state("bio");
     let edit = $state(true);
 
@@ -27,15 +21,17 @@
 <form class="root" onsubmit={stop}>
     <button hidden disabled>Snake Eater</button>
     <div class="tabs">
-        {#each Object.entries(TABS) as [tab_id, tab_label]}
+        {#each TABS as tab_id}
             <button
                 class={{ invert: tab_id == tab }}
-                onclick={(e) => swapTab(e, tab_id)}>{tab_label}</button
+                onclick={(e) => swapTab(e, tab_id)}
             >
+                {loc(`DS.player.${tab_id}`)}
+            </button>
         {/each}
         <button
             hidden={![].includes(tab)}
-            aria-label="Toggle Edit"
+            aria-label={loc("DS.controls.toggle_edit")}
             onclick={(e) => (stop(e), (edit = !edit))}
             class={{ invert: edit }}
         >

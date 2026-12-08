@@ -3,6 +3,22 @@ import PlayerDefaultMoves from "./player_moves.json"
 
 const fields = foundry.data.fields;
 
+function fixupDefaultMoves() {
+    // Hydrate them a little bit
+    let moves = {};
+    for (let act = 1; act <= 6; act++) {
+        let act_pool = {};
+        for (let move_name of PlayerDefaultMoves[act]) {
+            act_pool[move_name] = {
+                "name": `DS.player_moves.${move_name}.name`,
+                "text": `DS.player_moves.${move_name}.text`
+            };
+        }
+        moves[act.toString()] = act_pool;
+    }
+    return moves;
+}
+
 export class PlayerModel extends ActorModel {
     static defineSchema() {
         return {
@@ -38,7 +54,7 @@ export class PlayerModel extends ActorModel {
         };
         // Add default moves
         if (!data["moves"]) {
-            mods["moves"] = PlayerDefaultMoves;
+            mods["moves"] = fixupDefaultMoves();
         }
 
         // Put in the basics
@@ -48,10 +64,10 @@ export class PlayerModel extends ActorModel {
     prepareDerivedData() {
         this.ready_load = 0;
         this.stowed_load = 0;
-        for(let item of this.parent.items.contents) {
-            if(!["gear", "weapon", "armor"].includes(item.type)) continue;
-            if(!Number.isInteger(item.system.bulk)) continue;
-            if(item.system.ready) {
+        for (let item of this.parent.items.contents) {
+            if (!["gear", "weapon", "armor"].includes(item.type)) continue;
+            if (!Number.isInteger(item.system.bulk)) continue;
+            if (item.system.ready) {
                 this.ready_load += item.system.bulk;
             } else {
                 this.stowed_load += item.system.bulk;

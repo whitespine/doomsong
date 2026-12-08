@@ -14,6 +14,7 @@
     import { suspense, inSuspense } from "../../utils/suspense.svelte";
     import Coin from "./Coin.svelte";
     import SpinningCoin from "./SpinningCoin.svelte";
+    import { loc } from "../../utils/loc";
     /** @import { RollMessageData, ResultEntry } from "../../utils/roll.svelte" */
 
     let { message } = $props();
@@ -94,7 +95,7 @@
 
 <div class="roll-message">
     <h2 class="doomsong">
-        <span>{result_table.label} - {message.speakerActor?.name ?? "???"}</span>
+        <span>{loc(result_table.label)} - {message.speakerActor?.name ?? "???"}</span>
         {#if inSuspense(roll_data.coin_suspense)}
             <SpinningCoin />
         {:else if roll_data.coin_result === 0}

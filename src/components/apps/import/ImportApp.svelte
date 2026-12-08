@@ -2,6 +2,7 @@
     import { stop } from "../../../utils/handlers";
     import { import_npc } from "./splice";
     import Splicer from "./Splicer.svelte";
+    import { loc } from "../../../utils/loc";
 
     /**
      * @type {({
@@ -18,7 +19,7 @@
 
     async function commit() {
         let results = splicer.results();
-        if(target instanceof Actor && target.type == "npc") {
+        if (target instanceof Actor && target.type == "npc") {
             await import_npc(target, results);
         } else {
             ui.notifications.warn("Unsupported import type");
@@ -33,14 +34,17 @@
     <textarea bind:value={text}></textarea>
 
     <p>
-        Click on words to mark them as the the starts of different sections on {type}
+        {loc("DS.import.explain")}
+        {type}
     </p>
 
     <div class="splicer">
         <Splicer {text} {marker_options} bind:this={splicer} />
     </div>
 
-    <button onclick={(e) => (stop(e), commit())}> IMPORT </button>
+    <button onclick={(e) => (stop(e), commit())}>
+        {loc("DS.import.import")}
+    </button>
 </div>
 
 <style lang="scss">

@@ -1,5 +1,6 @@
 <script>
     import { stop } from "../../../utils/handlers";
+    import { loc } from "../../../utils/loc";
 
     import ViewEffect from "../../items/ViewEffect.svelte";
     import { DragArea } from "../../layout/dnd/dnd.svelte";
@@ -35,7 +36,9 @@
             <ViewEffect effect={drag_effect.doc} {edit} />
         {/snippet}
         <div class="col">
-            <h1>Conditions</h1>
+            <h1>
+                {loc("DS.player.conditions")}
+            </h1>
             <SortableDocumentListActorImpl
                 {actor}
                 {child}
@@ -49,17 +52,17 @@
     <div class="row">
         <button
             class="col-6"
-            aria-label="Add Condition"
+            aria-label={loc("DS.player.add_condition")}
             onclick={(e) => createCondition(e, "condition")}
         >
-            Add Condition
+            {loc("DS.player.add_condition")}
         </button>
         <button
             class="col-6"
-            aria-label="Add Injury"
+            aria-label={loc("DS.player.add_injury")}
             onclick={(e) => createCondition(e, "injury")}
         >
-            Add Injury
+            {loc("DS.player.add_injury")}
         </button>
     </div>
 </div>

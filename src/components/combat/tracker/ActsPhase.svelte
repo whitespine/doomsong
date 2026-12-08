@@ -1,4 +1,6 @@
 <script>
+    import { loc } from "../../../utils/loc";
+
     let { combat, highlighted } = $props();
     let act = $derived(combat.system.act);
 
@@ -40,15 +42,15 @@
                 </div>
                 <ul>
                     {#if !canSeeMoves(c.combatant)}
-                        <li>This combatant's capabilities are a mystery</li>
+                        <li>{loc("DS.moves.unknown")}</li>
                     {:else if !c.combatant.hasMovesDefined}
-                        <li>Consult book</li>
+                        <li>{loc("DS.moves.no_defined")}</li>
                     {:else if Object.keys(c.combatant.actor.system.moves[act]).length > 0}
                         {#each Object.values(c.combatant.actor.system.moves[act]) as move}
-                            <li>{move.name}: {move.text}</li>
+                            <li>{loc(move.name)}: {loc(move.text)}</li>
                         {/each}
                     {:else}
-                        <li>No actions possible</li>
+                        <li>{loc("DS.combat.moves.no_possible")}</li>
                     {/if}
                 </ul>
             </div>
