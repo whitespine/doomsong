@@ -25,6 +25,7 @@
             <button
                 class={{ invert: tab_id == tab }}
                 onclick={(e) => swapTab(e, tab_id)}
+                aria-label={loc(`DS.player.${tab_id}`)}
             >
                 {loc(`DS.player.${tab_id}`)}
             </button>
